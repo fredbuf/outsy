@@ -1,0 +1,29 @@
+# Copy to data/dbt/profiles.yml (often gitignored). No secrets in this file:
+# MotherDuck reads MOTHERDUCK_TOKEN from the environment.
+#
+# Targets (dbt best practice: custom schemas + generate_schema_name):
+#   DBT_TARGET=dev   (default) → personal schemas e.g. dbt_clementcervetti_staging
+#   DBT_TARGET=prod            → real schemas: staging / intermediate / marts
+#   DBT_TARGET=local           → same as dev, but local DuckDB file (offline)
+#
+#   DBT_DEV_SCHEMA=dbt_clementcervetti   → prefix for non-prod custom schemas
+
+outsy:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:{{ env_var('MOTHERDUCK_DATABASE', 'Outsy') }}"
+      schema: "{{ env_var('DBT_DEV_SCHEMA', 'dbt_clementcervetti') }}"
+      threads: 4
+    prod:
+      type: duckdb
+      path: "md:{{ env_var('MOTHERDUCK_DATABASE', 'Outsy') }}"
+      # Unused for layered models when +schema is set; kept as DuckDB default.
+      schema: main
+      threads: 4
+    local:
+      type: duckdb
+      path: "../.duckdb/outsy_local.duckdb"
+      schema: "{{ env_var('DBT_DEV_SCHEMA', 'dbt_clementcervetti') }}"
+      threads: 4

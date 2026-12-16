@@ -48,3 +48,16 @@ next-env.d.ts
 
 # allow a future committed env template
 !.env.example
+
+# Python / data platform
+data/**/.venv/
+data/**/__pycache__/
+data/**/*.egg-info/
+data/.duckdb/
+*.duckdb
+*.duckdb.wal
+data/dbt/target/
+data/dbt/dbt_packages/
+data/dbt/logs/
+data/dbt/profiles.yml
+

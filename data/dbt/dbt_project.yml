@@ -1,0 +1,27 @@
+# dbt project for Outsy (dbt-duckdb → MotherDuck or local file).
+# Environments: DBT_TARGET=dev|prod|local — see profiles.yml + macros/generate_schema_name.sql
+name: outsy
+version: "1.0.0"
+config-version: 2
+profile: outsy
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+seed-paths: ["seeds"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  outsy:
+    # Layering: staging (clean/rename) → intermediate (business logic) → marts (product-ready)
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
