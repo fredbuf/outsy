@@ -203,11 +203,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local Dagster instance state from `dg dev`
+# (do not ignore defs/schedules/ — that is source code)
 .tmp_dagster_home_*/
 storage/
 logs/
 history/
-schedules/
 # Keep committed example env template only
 !.env.example
 
